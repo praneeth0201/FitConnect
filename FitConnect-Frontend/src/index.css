@@ -1,0 +1,197 @@
+/* ── Google Fonts ────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fcbg text-fctext font-sans antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(232, 113, 90, 0.18);
+    color: #C8503A;
+  }
+
+  /* Ensure smooth font rendering */
+  h1, h2, h3, h4 {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Component classes ───────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply relative overflow-hidden
+           bg-gradient-primary text-white font-semibold
+           py-3 px-6 rounded-2xl
+           shadow-button
+           hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(232,113,90,0.35)]
+           active:translate-y-0 active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply bg-fcsurface text-fctext font-semibold
+           py-3 px-6 rounded-2xl
+           border border-fcborder
+           shadow-card
+           hover:border-[rgba(232,113,90,0.4)] hover:shadow-[0_2px_16px_rgba(232,113,90,0.12)] hover:-translate-y-0.5
+           active:translate-y-0 active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-danger {
+    @apply bg-fcdanger text-white font-semibold
+           py-3 px-6 rounded-2xl
+           shadow-[0_2px_8px_rgba(214,87,69,0.25)]
+           hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(214,87,69,0.3)]
+           active:translate-y-0 active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-sage {
+    @apply relative overflow-hidden
+           bg-gradient-sage text-white font-semibold
+           py-3 px-6 rounded-2xl
+           shadow-button-sage
+           hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(107,144,128,0.3)]
+           active:translate-y-0 active:scale-[0.97]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply w-full bg-fcsurface text-fctext placeholder-fcmuted
+           border border-fcborder rounded-2xl
+           px-4 py-3
+           shadow-input
+           focus:outline-none focus:ring-0
+           focus:border-fcprimary focus:shadow-input-focus
+           transition-all duration-200;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-fcsurface border border-fcborder rounded-3xl shadow-card
+           transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover hover:-translate-y-0.5 hover:border-[rgba(232,113,90,0.2)];
+  }
+
+  /* ── Typography ── */
+  .heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply text-fctext;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* ── Panel / glass (light version) ── */
+  .glass-panel {
+    @apply bg-fcsurface/80 border border-fcborder backdrop-blur-md rounded-3xl shadow-card;
+  }
+
+  /* ── Skeleton shimmer ── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #E8E6E0 25%,
+      #F0EDE8 50%,
+      #E8E6E0 75%
+    );
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+
+  /* ── Decorative blobs (replace dark orbs) ── */
+  .blob {
+    @apply absolute rounded-full pointer-events-none opacity-50;
+    filter: blur(80px);
+  }
+
+  .blob-coral {
+    background: radial-gradient(circle, rgba(232,113,90,0.25) 0%, rgba(232,113,90,0) 70%);
+  }
+
+  .blob-sage {
+    background: radial-gradient(circle, rgba(107,144,128,0.2) 0%, rgba(107,144,128,0) 70%);
+  }
+
+  .blob-amber {
+    background: radial-gradient(circle, rgba(212,146,74,0.18) 0%, rgba(212,146,74,0) 70%);
+  }
+
+  /* ── Legacy orb aliases (keep so nothing breaks) ── */
+  .orb { @apply blob; }
+  .orb-violet { @apply blob-coral; }
+  .orb-cyan   { @apply blob-sage; }
+  .orb-coral  { @apply blob-coral; }
+
+  /* ── Online pulse ring ── */
+  .online-ring {
+    @apply absolute inset-0 rounded-full bg-fcsuccess animate-online-pulse;
+  }
+
+  /* ── Selection pill ── */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1
+           text-xs font-semibold border transition-all duration-200;
+  }
+
+  /* ── Page animation wrapper ── */
+  .page-enter {
+    @apply animate-page-enter;
+  }
+}
+
+/* ── Utility overrides ───────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #E8E6E0 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #E8E6E0;
+    border-radius: 2px;
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
